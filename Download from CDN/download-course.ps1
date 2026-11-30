@@ -1,4 +1,4 @@
-`<#
+<#
 .SYNOPSIS
     Automates downloading a single lesson or an entire course from a Bitmovin/Vimeo-CDN lesson page using Playwright, yt-dlp, and ffmpeg.
 
