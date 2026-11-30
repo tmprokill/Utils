@@ -1,0 +1,13 @@
+# Node / Playwright
+node_modules/
+
+# Playwright persistent browser profile (contains login session/cookies)
+.pw-profile/
+
+# Temporary manifests and intermediate streams
+.tmp/
+
+# Downloaded media files
+*.mp4
+*.m4a
+*.part
