@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sticker Grabber</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="brand">
+      <img src="icons/icon48.png" alt="" class="brand-icon" />
+      <div class="brand-text">
+        <h1>Sticker Grabber</h1>
+        <span id="status" class="status">Scanning active tab…</span>
+      </div>
+    </div>
+    <span id="count-badge" class="badge">0</span>
+  </header>
+
+  <div class="toolbar">
+    <button id="download-all-btn" class="btn primary cta" disabled>
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14" />
+      </svg>
+      <span>Convert &amp; Save All</span>
+    </button>
+    <button id="export-json-btn" class="btn icon-btn" title="Export metadata JSON" disabled>
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M8 4H6a2 2 0 0 0-2 2v3c0 1.1-.9 2-2 2 1.1 0 2 .9 2 2v3a2 2 0 0 0 2 2h2M16 4h2a2 2 0 0 1 2 2v3c0 1.1.9 2 2 2-1.1 0-2 .9-2 2v3a2 2 0 0 1-2 2h-2" />
+      </svg>
+    </button>
+    <button id="rescan-btn" class="btn icon-btn" title="Rescan page for stickers">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M20 12a8 8 0 1 1-2.34-5.66L20 9m0-5v5h-5" />
+      </svg>
+    </button>
+    <button id="clear-btn" class="btn icon-btn danger" title="Clear detected stickers">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M4 7h16M9 7V4h6v3m-9 0 1 13h10l1-13" />
+      </svg>
+    </button>
+  </div>
+
+  <div id="hint" class="hint hidden">
+    <span class="spinner"></span>
+    <span>Keep this popup open while ffmpeg.wasm encodes.</span>
+  </div>
+
+  <main id="list" class="grid"></main>
+
+  <section id="empty" class="empty hidden">
+    <div class="empty-icon">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 3a9 9 0 1 0 9 9c0-.5-.4-1-1-1h-5a3 3 0 0 1-3-3V4c0-.6-.5-1-1-1Z" />
+        <path d="m14 3 7 7" />
+      </svg>
+    </div>
+    <p class="empty-title">No stickers detected yet</p>
+    <p class="empty-sub">
+      Open a TikTok post’s <strong>Comments</strong> or a <strong>DM thread</strong>, scroll to load stickers, then hit <strong>Rescan</strong>.
+    </p>
+  </section>
+
+  <script src="popup.js"></script>
+</body>
+</html>
